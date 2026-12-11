@@ -66,13 +66,13 @@ customer-churn-prediction/
 **1. Clone the repository**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/meenakshiguthula/Customer_Churn_Prediction.git
 ```
 
 **2. Navigate to the project directory**
 
 ```bash
-cd customer-churn-prediction
+cd Customer_Churn_Prediction
 ```
 
 **3. Install dependencies**
