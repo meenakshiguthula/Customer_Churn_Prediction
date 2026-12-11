@@ -41,7 +41,6 @@ customer-churn-prediction/
 ├── feature_columns.pkl
 ├── requirements.txt
 ├── README.md
-└── .gitignore
 ```
 
 ## Machine Learning Workflow
