@@ -179,7 +179,4 @@ if submit:
 
     st.progress(float(probability))
 
-    st.caption(
-        "This prediction is an estimate and is not a guarantee "
-        "of future customer behaviour."
-    )
+
