@@ -104,12 +104,11 @@ with st.form("customer_form"):
             ]
         )
 
-        monthly = st.number_input(
-            "Monthly Charges",
-            min_value=0.0,
-            max_value=200.0,
-            value=70.0
-        )
+       monthly_charges = st.number_input(
+    "Monthly Charges",
+    min_value=0.0,
+    value=70.0
+)
 
         total = st.number_input(
             "Total Charges",
