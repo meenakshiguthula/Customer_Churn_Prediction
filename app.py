@@ -1,4 +1,5 @@
 
+
 import streamlit as st
 import pandas as pd
 import pickle
@@ -25,7 +26,10 @@ st.set_page_config(
 
 # Application title
 st.title("Customer Churn Prediction System")
-st.write("Enter customer details to predict whether the customer is likely to leave.")
+st.write(
+    "Enter customer details to predict whether "
+    "the customer is likely to leave."
+)
 st.divider()
 
 st.subheader("Customer Information")
@@ -36,13 +40,32 @@ with st.form("customer_form"):
     col1, col2 = st.columns(2)
 
     with col1:
-        gender = st.selectbox("Gender", ["Female", "Male"])
-        senior = st.selectbox("Senior Citizen", [0, 1])
-        partner = st.selectbox("Partner", ["Yes", "No"])
-        dependents = st.selectbox("Dependents", ["Yes", "No"])
-        tenure = st.number_input("Tenure (months)", 0, 72, 12)
+        gender = st.selectbox(
+            "Gender", ["Female", "Male"]
+        )
 
-        phone = st.selectbox("Phone Service", ["Yes", "No"])
+        senior = st.selectbox(
+            "Senior Citizen", [0, 1]
+        )
+
+        partner = st.selectbox(
+            "Partner", ["Yes", "No"]
+        )
+
+        dependents = st.selectbox(
+            "Dependents", ["Yes", "No"]
+        )
+
+        tenure = st.number_input(
+            "Tenure (months)",
+            min_value=0,
+            max_value=72,
+            value=12
+        )
+
+        phone = st.selectbox(
+            "Phone Service", ["Yes", "No"]
+        )
 
         multiple_lines = st.selectbox(
             "Multiple Lines",
@@ -91,7 +114,8 @@ with st.form("customer_form"):
         )
 
         paperless = st.selectbox(
-            "Paperless Billing", ["Yes", "No"]
+            "Paperless Billing",
+            ["Yes", "No"]
         )
 
         payment = st.selectbox(
@@ -104,16 +128,15 @@ with st.form("customer_form"):
             ]
         )
 
-       monthly_charges = st.number_input(
-    "Monthly Charges",
-    min_value=0.0,
-    value=70.0
-)
+        monthly_charges = st.number_input(
+            "Monthly Charges",
+            min_value=0.0,
+            value=70.0
+        )
 
         total = st.number_input(
             "Total Charges",
             min_value=0.0,
-            max_value=10000.0,
             value=840.0
         )
 
@@ -141,7 +164,7 @@ if submit:
         "Contract": contract,
         "PaperlessBilling": paperless,
         "PaymentMethod": payment,
-        "MonthlyCharges": monthly,
+        "MonthlyCharges": monthly_charges,
         "TotalCharges": total
     }])
 
@@ -173,9 +196,11 @@ if submit:
         st.success("Customer is likely to STAY")
 
     st.write(
-        f"Estimated Churn Probability: {probability * 100:.2f}%"
+        f"Estimated Churn Probability: "
+        f"{probability * 100:.2f}%"
     )
 
     st.progress(float(probability))
+
 
 
